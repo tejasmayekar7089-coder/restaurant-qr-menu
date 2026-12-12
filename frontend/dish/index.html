@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paneer Tikka Angara — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="dish-details" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="/menu/mobile/" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <span id="dish-header-category" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kesar Courtyard · Starters</span>
+      <span id="dish-table-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Dish Photography -->
+      <div class="px-gutter-lg pt-gutter-lg">
+        <div class="aspect-square w-full overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container">
+          <img id="dish-image" src="/images/dishes/paneer-tikka-angara.jpg" alt="Paneer Tikka Angara" class="h-full w-full object-cover">
+        </div>
+      </div>
+
+      <!-- Dish Details Content -->
+      <section class="px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs">
+              <span id="dish-dietary-border" class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-xs border border-veg" aria-hidden="true">
+                <span id="dish-dietary-dot" class="h-1.5 w-1.5 rounded-full bg-veg"></span>
+              </span>
+              <span id="dish-dietary-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vegetarian</span>
+            </span>
+            <span id="dish-highlight-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs text-light-on-secondary-container">
+              <span id="dish-highlight-label" data-design-text-token="label-md" class="font-label text-label-md">Bestseller</span>
+            </span>
+            <span id="dish-availability-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs text-light-on-tertiary-container">
+              <span id="dish-availability-dot" class="h-1.5 w-1.5 rounded-full bg-light-on-tertiary-container"></span>
+              <span id="dish-availability-label" data-design-text-token="label-md" class="font-label text-label-md">Available</span>
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+            <h1 id="dish-title" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Paneer Tikka Angara</h1>
+            <span id="dish-price" data-design-text-token="headline-md" class="font-title text-headline-md font-mono text-light-primary tabular-nums shrink-0">₹380</span>
+          </div>
+
+          <p id="dish-description" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            House-pressed cottage cheese cubes marinated overnight in Kashmiri red chili, hung curd, roasted cumin, and smoked over glowing charcoal. Served with mint-coriander chutney and pickled shallots.
+          </p>
+        </div>
+
+        <!-- Dish Attributes -->
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg grid grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Portion</span>
+            <span id="dish-portion" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">6 pieces</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Spice Level</span>
+            <span id="dish-spice" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Medium</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Prep Time</span>
+            <span id="dish-prep" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">18 mins</span>
+          </div>
+        </div>
+
+        <!-- Ingredients & Allergen Notice -->
+        <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Key Ingredients</h2>
+            <p id="dish-ingredients" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Artisanal paneer, hung yogurt, Kashmiri chili, ginger-garlic paste, mustard oil, chaat masala, fresh mint.</p>
+          </div>
+          <div class="flex items-start gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0">info</span>
+            <p id="dish-allergen" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Contains dairy. Please let your table server know if you prefer a mild spice level or Jain preparation.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Back to Menu Footer -->
+    <footer class="sticky bottom-0 border-t border-light-outline-variant px-gutter-lg py-gutter-lg bg-light-surface-container-lowest">
+      <a id="dish-back-link" href="/menu/mobile/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Menu</span>
+      </a>
+    </footer>
+  </div>
+</body></html>

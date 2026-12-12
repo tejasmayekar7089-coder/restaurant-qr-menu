@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesar Courtyard — Digital Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58428',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F0920',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7D2235',
+        'light-on-primary-container': '#FF91A0',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC563',
+        'light-on-secondary-container': '#765100',
+        'light-tertiary': '#00361E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004F2E',
+        'light-on-tertiary-container': '#7DC095',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#23191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E8D6D6',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FDE9EA',
+        'light-surface-container-high': '#F7E4E4',
+        'light-surface-container-highest': '#F1DEDF',
+        'light-on-surface': '#23191A',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#887173',
+        'light-outline-variant': '#DBC0C2',
+        'light-inverse-surface': '#392E2F',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#620C23',
+        'dark-primary-container': '#7D2235',
+        'dark-on-primary-container': '#FF91A0',
+        'dark-secondary': '#F5BD5C',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#8E6200',
+        'dark-on-secondary-container': '#FFE9CB',
+        'dark-tertiary': '#91D5AA',
+        'dark-on-tertiary': '#003920',
+        'dark-tertiary-container': '#004F2E',
+        'dark-on-tertiary-container': '#7DC095',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A1112',
+        'dark-on-background': '#F1DEDF',
+        'dark-surface': '#1A1112',
+        'dark-surface-dim': '#1A1112',
+        'dark-surface-bright': '#423637',
+        'dark-surface-container-lowest': '#150C0D',
+        'dark-surface-container-low': '#23191A',
+        'dark-surface-container': '#271D1E',
+        'dark-surface-container-high': '#322728',
+        'dark-surface-container-highest': '#3D3233',
+        'dark-on-surface': '#F1DEDF',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C2',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#F1DEDF',
+        'dark-inverse-on-surface': '#392E2F',
+        'dark-inverse-primary': '#A03C4E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Customer Desktop Header (No profile, no login, no cart, no admin controls) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDl-mnfLNIn_B9nM_Egkoq1QqSdEO_VP_V-njHxgE4izuWr5QzXu5DojeaavV7PGMNKLxRM3PNHkXe_ZzqaN6z7rIQgoPhD0884aY2GCeJFI39t0AbSVcYIOcokNPZkL2slWAxJ6RE8q0wPVR4DKWbyeVSnXo7dnvu-I4LYLlygSxJa76vFEZhtCj-kAq8GxudvWmCuwdYbJi7p2iF_XilGtDpYwzIwRCUKg5ass_xVWbhNTRd5gQJDDA" alt="Kesar Courtyard logo" class="h-12 w-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-md">
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kesar Courtyard</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs text-light-on-tertiary-container">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-on-tertiary-container"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Open until 11:30 PM</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pali Hill Road, Bandra West, Mumbai · Contemporary Indian &amp; Indo-Chinese Kitchen</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+            <span class="sr-only">Search menu items</span>
+            <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="desktop-search" type="search" placeholder="Search dishes, ingredients..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <a href="../customer-cart/CustomerCart.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Cart (2 · ₹920)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Restaurant Editorial Hero -->
+      <section class="max-w-6xl mx-auto px-gutter-xl pt-gutter-2xl pb-gutter-xl">
+        <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest grid grid-cols-12 items-stretch">
+          <div class="col-span-5 p-gutter-2xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Modern Indian · Artisanal Chinese</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">Kesar Courtyard</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Slow-simmered regional Indian classics and wok-tossed Indo-Chinese plates, crafted with seasonal produce and served in our sunlit Bandra courtyard.</p>
+            </div>
+            <div class="flex items-center gap-gutter-xl border-t border-light-outline-variant pt-gutter-lg">
+              <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary">location_on</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Bandra West, Mumbai</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary">schedule</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">12:00 PM – 11:30 PM</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-7 bg-light-surface-container min-h-80">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2QpGy0C2qrGtiPnj8_PON2vsxvGSbxz5y0TkoHM3DMx4JC6Qch4T6ZAqOmshzPVBpWUYmlGlnwTdkA5L1e9JgjwWgJHeNZgNZ9UUpZ5Md4Dmx7rNVwQoM6aCLphkWL6xPy643qNW_3s8pRdB91q4OLL6-qe9eG5ekDIXxyPxhMIOPM3l1B-U-Gw_FyFpnHpOdqKUo1SDOx9j6UGTr_NEpMbJtqmdqrvNeZKI3LicKfsQenzGflvyzFvA" alt="Kesar Courtyard dining room" class="h-full w-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Ordering Mode Selection -->
+      <section aria-label="Choose ordering experience" class="max-w-6xl mx-auto px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Choose Your Ordering Experience · Table 07</h3>
+          <a href="../waiter-request-status/WaiterRequestStatus.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Track Active Request</a>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+          <div class="rounded-md border-2 border-light-primary bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Option A: Order Without Waiter</h4>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-primary px-gutter-sm py-0.5 text-light-on-primary">Active</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Browse the menu, add dishes to your cart, and place your order directly without waiting for a waiter.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-center justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Option B: Order With Waiter</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Get personal assistance from staff, or prepare your cart for a waiter to confirm at your table.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs shrink-0">
+              <a href="../request-waiter-popup/RequestWaiterPopup.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-light-primary px-gutter-md py-gutter-xs font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Request Waiter</a>
+              <a href="../customer-cart/CustomerCart.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Prepare Cart</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Navigation Bar -->
+      <nav aria-label="Menu categories" class="sticky top-20 z-20 bg-light-surface border-y border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+          <div role="tablist" aria-label="Menu categories" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+            <button type="button" role="tab" aria-selected="true" data-category="all" class="d-cat-tab shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="starters" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Starters</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="main-course" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Course</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="indian" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Indian</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="chinese" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chinese</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="beverages" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Beverages</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="desserts" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Desserts</span>
+            </button>
+          </div>
+          <span id="d-dish-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">8 dishes</span>
+        </div>
+      </nav>
+
+      <!-- Menu Grid -->
+      <section aria-label="Menu items" class="max-w-6xl mx-auto px-gutter-xl py-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="flex items-baseline justify-between">
+          <h3 id="d-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">All Dishes</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap any dish to view ingredients, allergens &amp; pairing notes</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Dish 1 -->
+          <a href="../dish-details/DishDetails.html" data-tags="starters indian" data-name="paneer tikka angara cottage cheese kashmiri chili" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-secondary-container px-gutter-sm py-0.5 text-light-on-secondary-container">Bestseller</span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Paneer Tikka Angara</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Char-grilled cottage cheese marinated in Kashmiri chili, hung curd, and roasted cumin.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹380</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl-WfTofQRyUq90u9W0sw_h3tO_4MCWvku4JPWSIZncgd4TwtT1sCDsGfxWrbGs_DvnpZ_6D-BKsyB7YTIGMi7Ah14cDRpoTUhLkTISKyHp_p8yy5n2PbSJNfK7bKbYSpW3errgLDFpZt1Jp8O_ny0i32ELpG77LHYvAumFTofHPat_0T8xRp3O6hIoMtCDrZOnKysDvSaJQlxeL5M302w6BlZ-vNe1MdiK06PNFlMNWpVNIBmGlpE4HIK" alt="Paneer Tikka Angara" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 2 -->
+          <a href="../dish-details/DishDetails.html" data-tags="starters chinese" data-name="crispy honey chili lotus stem sesame" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-secondary-container px-gutter-sm py-0.5 text-light-on-secondary-container">Chef&#39;s Special</span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Crispy Honey Chili Lotus Stem</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Thinly sliced lotus root tossed in smoked red chili glaze, wildflower honey, and sesame.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹360</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHoD_NxTkVhJ1xnfgY4y4INrx92P5-Y0yrWjfN4p-J7ENtj3c98-Zd43iNm-rHJw_AUf1LPIexWZ73rTy-_L28BXDKZQvbbOb4SVKepk1RKvdOyMObg_hAhSkee85ZHVpDStCPcTFN0vui7manl8laF9_w67cqd-hqqlb03OUUAeD7z-NSB5nLOB1BC5qYFFjbaYYMlHrbhrJ9kCuXIy34LmtbQqEfn4HAkb9-YhzVqacRKP7lMT_5m4zE" alt="Crispy Honey Chili Lotus Stem" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 3 (Unavailable) -->
+          <div data-tags="starters chinese" data-name="steamed jade edamame dim sum truffle" aria-disabled="true" class="d-dish-card h-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-xl flex items-start justify-between gap-gutter-xl opacity-75">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-error-container px-gutter-sm py-0.5 text-light-on-error-container">Unavailable</span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Steamed Jade Edamame Dim Sum</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Delicate hand-pleated dumplings filled with crushed edamame, water chestnut, and truffle oil.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹420</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDghkvhG_EmE7ARm0nmrTMqh2RagfVzQujYzZSnZduJJFKncDHd8Z9rlB-iVyJzhmOcw0DJAL_PHe1QYoRaeo4VaD80Hx-DeB63ZR5nWK-saREnEy-V_tzhwC1Q4z5PJEYdSFEP0CBS1i-4PV0pHHZCggGUH49XUcHumOCPyhEZ85w5mIZJi8qtz-R1DSQD0zUG14zFhgRhLF8NzSP0CT8T0E-GlLgbgYNiPanuFXwgN9GcqLziYw" alt="Steamed Jade Edamame Dim Sum" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant grayscale">
+          </div>
+
+          <!-- Dish 4 -->
+          <a href="../dish-details/DishDetails.html" data-tags="main-course indian" data-name="old delhi murgh makhani butter chicken tandoori" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-non-veg shrink-0" aria-label="Non-Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-non-veg"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-secondary-container px-gutter-sm py-0.5 text-light-on-secondary-container">Bestseller</span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Old Delhi Murgh Makhani</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Tandoor-roasted chicken tikka simmered in heirloom tomato makhani gravy and kasuri methi.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹540</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZbLmd0D8xRx-wu7l1EX1h7NSJE8X9MAgynEjR-X1Q5m7TX-0YqlKa3cxkt6EO26qXhmDeH5t50ax_-SS6Q7j9ZrIFsSGV4ibTQyfo74M10Z89TJbxYxhX7TZmg__S1CoHvFbsZVc8nrRX4dsk-CRtgIkJSQECxtJDhmf9dbNVMnstNhLE445n7tW6N2TCwkDae3pLl9OwJIu6axPoiUvp3Pp7L3w7H4RBQw38E-EcN9mA9Svaxwa-No5My-lx" alt="Old Delhi Murgh Makhani" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 5 -->
+          <a href="../dish-details/DishDetails.html" data-tags="main-course indian" data-name="24 hour dal makhani black lentils" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">24-Hour Dal Makhani</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Whole black urad lentils slow-simmered over charcoal with white butter and cream.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹410</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5QBclaMBZRtUdPqiAugmwkh3n_N4yJwjoGcgmRc4U5ryDW2S-eQoJn70ZXUhRA7ON9ZO8VZoiOR1gDxtByRWJxs-weQDzIVUi19QcASLBmtDsHJxQ1oq4xPFbhAfO6qVkbTGR1tRFFcFYd8a16aURZM9Vlozse3ED6Mpwf8Psqc9HM4Zn9kSSj9fjcBqQS78kxtFuBKZiiOKXu03fps5Q2mkM7a1aget57iExKXhZLe3YiMvK80cq5JS-" alt="24-Hour Dal Makhani" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 6 -->
+          <a href="../dish-details/DishDetails.html" data-tags="main-course chinese" data-name="burnt garlic hakka noodles wok" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Burnt Garlic Hakka Noodles</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Wok-tossed artisanal wheat noodles with crispy roasted garlic, bell peppers, and bok choy.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹340</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLOFAyhkWRngXW-vraua4xRG-uRxSC_Yu-ErfQAup0Ga7YVpPJEbhJRQ74T7zh-xftf6dNqrdJ4OBwbYywwixXcJi4ssP_SUXYYCSQI6kVGcgPoBOsuDC28QY2jLj65FFP-PTCVk1F7z6Pl5pxlsKzcwqJpYKV_X2JY2pxj7LB0UDora4UGelp_smwE0KIdXOzDb5fjFF-rQmTPIwYq-EOqH07fqLk0UxFpe05xUNIdzjSrZpdISuLj2gXj5Q" alt="Burnt Garlic Hakka Noodles" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 7 -->
+          <a href="../dish-details/DishDetails.html" data-tags="beverages indian" data-name="kashmiri saffron kahwa green tea almonds" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Kashmiri Saffron Kahwa</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Fragrant green tea brewed with Pampore saffron strands, cardamom, cinnamon, and almonds.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹220</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBAyGaquegwSY5YRwXr2Q8T-kwB_kajuc91wp3P8kQR0HH-2AQBsU1A87LnyOjx8ZPuqXASkGbOC5wV1_NYXrWJ2uZ5sWZpf79If2WTLVG53WBs6A10ZNHr-gNqvEKQBNP25ND9q9Q-u3FpddJOUmaMxkVpc_dd7djY9imPASVup8gR6cbvm4TWu5-bB8Xv3KkOJP4H70_7MN0pAOHG0kcwEhUardT_80Cb24Jutgm5dMxKr0ltZkMnQk9Gt4" alt="Kashmiri Saffron Kahwa" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+
+          <!-- Dish 8 -->
+          <a href="../dish-details/DishDetails.html" data-tags="desserts indian" data-name="rasmalai tres leches pistachio saffron dessert" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="d-dish-card h-full group rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-xl transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div class="flex flex-col justify-between h-full gap-gutter-sm min-w-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-xs border border-veg shrink-0" aria-label="Vegetarian">
+                    <span class="h-2 w-2 rounded-full bg-veg"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md rounded-full bg-light-secondary-container px-gutter-sm py-0.5 text-light-on-secondary-container">Chef&#39;s Special</span>
+                </div>
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Rasmalai Tres Leches</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-clamp-2">Cardamom sponge soaked in saffron-infused three-milk reduction, topped with pistachios.</p>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹320</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPQ2BqSkrffd_gIxu_NK0mnUcwiRTNe5wfdhQjbqUh3K2N62iSkWKN5Y62vV7PASeQPDs2KLasXoEwOHabEKmmi7VeJhs2SJV2KY7miimSmbC_uzy7pEdOGkgB4wwZEFpsWxZgrFsGoUBJlO0uDzbLIJYQJ_f3yr1CPAN98UjrdNsbETBGuzAOsimXu7Fvc8kH5EZAG87q0NONwsOHrhYRs9WO6-wuShgwhJMuSGRRGxhbp1guGTf7" alt="Rasmalai Tres Leches" class="h-28 w-28 shrink-0 rounded-sm object-cover border border-light-outline-variant">
+          </a>
+        </div>
+
+        <p id="d-empty" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant py-gutter-2xl text-center">No dishes match your search in this category.</p>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex items-center justify-between">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kesar Courtyard · Bandra West, Mumbai</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prices exclusive of applicable GST · Please inform your server of any allergies</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.d-cat-tab');
+      const cards = document.querySelectorAll('.d-dish-card');
+      const searchInput = document.getElementById('desktop-search');
+      const heading = document.getElementById('d-heading');
+      const countEl = document.getElementById('d-dish-count');
+      const emptyEl = document.getElementById('d-empty');
+      let activeCat = 'all';
+
+      function filterMenu() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const tags = (card.dataset.tags || '').split(' ');
+          const name = (card.dataset.name || '').toLowerCase();
+          const matchesCat = activeCat === 'all' || tags.includes(activeCat);
+          const matchesQuery = !query || name.includes(query);
+          const show = matchesCat && matchesQuery;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        countEl.textContent = visible === 1 ? '1 dish' : `${visible} dishes`;
+        emptyEl.hidden = visible > 0;
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.category;
+          heading.textContent = activeCat === 'all' ? 'All Dishes' : tab.textContent.trim();
+          tabs.forEach(t => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.className = selected
+              ? 'd-cat-tab shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary transition-colors duration-state-change ease-state-change'
+              : 'd-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          filterMenu();
+        });
+      });
+
+      searchInput.addEventListener('input', filterMenu);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="cart" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="/menu/mobile/" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Your Cart · Kesar Courtyard</span>
+      <span id="cart-table-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Ordering Mode Switcher -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+        <span id="cart-mode-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ordering Mode for Table 07</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="cart-mode-direct" aria-pressed="true" class="rounded-sm border-2 border-light-primary bg-light-surface-container-low px-gutter-md py-gutter-sm text-center font-label text-label-md text-light-primary">Order Without Waiter</button>
+          <button type="button" id="cart-mode-waiter" aria-pressed="false" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-center font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Order With Waiter</button>
+        </div>
+        <p id="mode-helper" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Your order will be sent directly to the kitchen for Table 07 without waiting for a waiter.</p>
+      </section>
+
+      <!-- Selected Cart Items -->
+      <section id="cart-items-list" aria-label="Selected dishes" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest divide-y divide-light-outline-variant"></section>
+
+      <!-- Special Instructions -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kitchen or Waiter Notes</span>
+        <input id="cart-notes" type="text" placeholder="Add spice level, allergies, or serving notes..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <!-- Bill Summary (No online payment) -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="cart-subtotal-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal (0 items)</span>
+          <span id="cart-subtotal-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Estimated GST (5%)</span>
+          <span id="cart-gst-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+        </div>
+        <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Estimated Total</span>
+          <span id="cart-total-value" data-design-text-token="title-lg" class="font-title text-title-lg font-mono text-light-primary tabular-nums">₹0</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary CTA Footer -->
+    <footer class="sticky bottom-0 border-t border-light-outline-variant px-gutter-lg py-gutter-lg bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+      <p id="cart-phase-notice" hidden role="status" data-design-text-token="body-sm" class="font-body text-body-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs text-light-on-surface text-center"></p>
+      <button type="button" id="primary-cart-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+        <span id="primary-cart-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span id="primary-cart-label" data-design-text-token="label-lg" class="font-label text-label-lg">Place Order Directly · ₹0</span>
+      </button>
+    </footer>
+  </div>
+</body></html>

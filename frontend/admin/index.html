@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="admin-dashboard" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Admin Left Navigation Rail -->
+    <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="p-gutter-xl border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-9 w-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <p id="admin-brand-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Kesar Courtyard</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Admin Console</p>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="/admin/" aria-current="page" class="flex items-center gap-gutter-md rounded-sm bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="/admin/orders/" class="flex items-center justify-between rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Live Orders</span>
+            </span>
+            <span id="nav-live-orders-count" class="rounded-full bg-light-secondary-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-secondary-container tabular-nums">0</span>
+          </a>
+          <a href="/admin/waiter-requests/" class="flex items-center justify-between rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Waiter Requests</span>
+            </span>
+            <span id="nav-waiter-requests-count" class="rounded-full bg-light-error-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-error-container tabular-nums">0</span>
+          </a>
+          <a href="/admin/menu/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu Items</span>
+          </a>
+          <a href="/admin/categories/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Categories</span>
+          </a>
+          <a href="/admin/qr/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">QR Code</span>
+          </a>
+          <a href="/admin/settings/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p id="admin-user-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Admin</p>
+            <p id="admin-user-role" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Dev Session</p>
+          </div>
+          <a id="admin-logout-btn" href="/admin/login/" aria-label="Sign out" class="p-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md">logout</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-2xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Dashboard Overview</h1>
+          <p id="dashboard-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live operations from browser-local development store</p>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="dashboard-refresh-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Refresh</span>
+          </button>
+          <a href="/menu/desktop/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Preview Live Menu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-gutter-2xl max-w-5xl w-full flex flex-col gap-gutter-2xl">
+        <!-- 4 KPI Metric Cards -->
+        <section aria-label="Operational summary metrics" class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Food Orders</h2>
+              <span class="material-symbols-outlined text-title-md text-light-primary">receipt_long</span>
+            </header>
+            <div>
+              <p id="kpi-total-orders" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+              <p id="kpi-total-orders-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 Direct · 0 Waiter-Assisted</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pending Waiter Requests</h2>
+              <span class="material-symbols-outlined text-title-md text-light-error">room_service</span>
+            </header>
+            <div>
+              <p id="kpi-pending-requests" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+              <p id="kpi-pending-requests-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 cart review · 0 assistance</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Preparing in Kitchen</h2>
+              <span class="material-symbols-outlined text-title-md text-light-secondary">skillet</span>
+            </header>
+            <div>
+              <p id="kpi-preparing-orders" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+              <p id="kpi-preparing-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 received/accepted</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ready to Serve</h2>
+              <span class="material-symbols-outlined text-title-md text-veg">check_circle</span>
+            </header>
+            <div>
+              <p id="kpi-ready-orders" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+              <p id="kpi-ready-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 served/completed</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Order Channel Split & Quick Actions / Recent Activity -->
+        <section class="grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order Channels &amp; Actions</h2>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Direct Orders</p>
+                <p id="kpi-direct-orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+              </div>
+              <div class="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Waiter-Assisted</p>
+                <p id="kpi-waiter-orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="/admin/orders/" class="flex items-center justify-between rounded-sm border border-light-outline-variant p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">receipt_long</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Manage Live Orders</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant">chevron_right</span>
+              </a>
+              <a href="/admin/waiter-requests/" class="flex items-center justify-between rounded-sm border border-light-outline-variant p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">room_service</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Review Waiter Requests</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant">chevron_right</span>
+              </a>
+              <a href="/admin/order-review/" class="flex items-center justify-between rounded-sm border border-light-outline-variant p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-light-primary">manage_search</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Search &amp; Manage Orders</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Order Activity</h2>
+              <a href="/admin/orders/" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">View all orders</a>
+            </div>
+            <div id="dashboard-recent-orders" class="flex flex-col divide-y divide-light-outline-variant"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body></html>

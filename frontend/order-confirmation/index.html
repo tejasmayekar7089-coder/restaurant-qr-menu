@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="order-confirmation" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-8 w-8 rounded-full object-cover border border-light-outline-variant">
+        <span id="order-header-number" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Order</span>
+      </div>
+      <span id="order-table-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Unknown / Missing Order Fallback -->
+      <section id="order-not-found" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-light-error-container text-light-on-error-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+        </span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Order not found</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">We could not find an order matching that ID for this restaurant.</p>
+      </section>
+
+      <!-- Active Order Confirmation & Status -->
+      <div id="order-content" class="flex flex-col gap-gutter-xl">
+        <!-- Confirmation Hero Card -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span id="order-type-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs text-light-on-tertiary-container">
+              <span class="h-1.5 w-1.5 rounded-full bg-light-on-tertiary-container"></span>
+              <span id="order-type-label" data-design-text-token="label-md" class="font-label text-label-md">Direct Order</span>
+            </span>
+            <span id="order-created-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+          </div>
+
+          <h1 id="order-headline" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Order sent to the kitchen</h1>
+          <p id="order-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </section>
+
+        <!-- Kitchen Order Status Tracker -->
+        <section aria-label="Order preparation status" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Live Order Status</h2>
+          <ol id="order-status-list" class="flex flex-col gap-gutter-md"></ol>
+        </section>
+
+        <!-- Confirmed Dishes -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 id="order-items-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Confirmed Items</h2>
+          <div id="order-items-list" class="flex flex-col divide-y divide-light-outline-variant"></div>
+          <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+              <span id="order-subtotal" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">GST (5%)</span>
+              <span id="order-gst" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹0</span>
+            </div>
+            <div class="pt-gutter-xs flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total (incl. GST)</span>
+              <span id="order-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹0</span>
+            </div>
+          </div>
+          <div id="order-notes-row" hidden class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kitchen Notes</span>
+            <p id="order-notes-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-light-outline-variant px-gutter-lg py-gutter-lg bg-light-surface-container-lowest">
+      <a id="order-back-link" href="/menu/mobile/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Menu</span>
+      </a>
+    </footer>
+  </div>
+</body></html>

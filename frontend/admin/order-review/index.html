@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management — Kesar Courtyard Admin</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="admin-order-review" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-2xl py-gutter-lg">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a id="om-back-link" href="/admin/orders/" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Live Orders" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </a>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Order Management</h1>
+              <span id="om-header-badge" class="rounded-full bg-light-secondary-container px-gutter-md py-0.5 font-label text-label-md text-light-on-secondary-container">No order selected</span>
+            </div>
+            <p id="om-header-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Search, inspect, and update kitchen order status</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a id="om-cancel-link" href="/admin/orders/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Live Orders</span>
+          </a>
+          <button type="button" id="om-update-status-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Order Status</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-2xl py-gutter-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Search & Filter Toolbar -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-12 gap-gutter-md">
+            <label class="col-span-6 relative flex items-center">
+              <span class="sr-only">Search by order number or table</span>
+              <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="om-search" type="search" placeholder="Search by order # (e.g. #ORD-101) or table..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <select id="om-status-filter" aria-label="Filter by order status" class="col-span-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface">
+              <option value="ALL">All Statuses</option>
+              <option value="RECEIVED">Order Received</option>
+              <option value="ACCEPTED">Accepted</option>
+              <option value="PREPARING">Preparing</option>
+              <option value="READY">Ready</option>
+              <option value="SERVED">Served</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+            <select id="om-type-filter" aria-label="Filter by order type" class="col-span-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface">
+              <option value="ALL">All Types</option>
+              <option value="DIRECT">Direct Order</option>
+              <option value="WAITER_ASSISTED">Waiter-Assisted</option>
+            </select>
+          </div>
+          <div id="om-orders-list" class="flex flex-wrap items-center gap-gutter-xs"></div>
+          <p id="om-feedback" hidden role="status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface"></p>
+        </section>
+
+        <!-- Empty State -->
+        <section id="om-empty-state" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-2xl text-center">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select or place an order to inspect items, status history, and linked waiter details.</p>
+        </section>
+
+        <!-- Two-Column Detail Grid -->
+        <div id="om-detail-grid" class="grid grid-cols-12 gap-gutter-2xl items-start">
+          <!-- Left Column: Items, Notes, History & Linked Waiter Request -->
+          <section class="col-span-8 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-2xl flex flex-col gap-gutter-xl">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order Items</h2>
+            <div id="om-items-list" class="divide-y divide-light-outline-variant"></div>
+
+            <div class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kitchen Notes</span>
+              <p id="om-notes" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+            </div>
+
+            <div id="om-linked-waiter-section" hidden class="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Linked Waiter Request</span>
+              <p id="om-linked-waiter-info" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+            </div>
+
+            <div class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status History</span>
+              <p id="om-status-history" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+            </div>
+          </section>
+
+          <!-- Right Column: Metadata, Status Transition & Totals -->
+          <aside class="col-span-4 flex flex-col gap-gutter-xl">
+            <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order Details &amp; Status</h2>
+              <div class="flex flex-col gap-gutter-xs text-body-sm">
+                <div class="flex justify-between"><span class="text-light-on-surface-variant">Order</span><span id="om-meta-order-number" class="font-mono text-light-on-surface tabular-nums"></span></div>
+                <div class="flex justify-between"><span class="text-light-on-surface-variant">Table</span><span id="om-meta-table" class="font-mono text-light-on-surface tabular-nums"></span></div>
+                <div class="flex justify-between"><span class="text-light-on-surface-variant">Type</span><span id="om-meta-type" class="font-label text-light-on-surface"></span></div>
+                <div class="flex justify-between"><span class="text-light-on-surface-variant">Created</span><span id="om-meta-created" class="font-mono text-light-on-surface tabular-nums"></span></div>
+              </div>
+              <label class="flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kitchen Status</span>
+                <select id="om-status-select" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface"></select>
+              </label>
+            </section>
+
+            <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-gutter-xs">Order Summary</h2>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+                <span id="om-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">GST (5%)</span>
+                <span id="om-gst" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Final Total</span>
+                <span id="om-total" data-design-text-token="title-lg" class="font-title text-title-lg font-mono text-light-primary tabular-nums">₹0</span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</body></html>

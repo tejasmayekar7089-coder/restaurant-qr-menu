@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Waiter — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="waiter-request" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Dimmed Menu Backdrop + Confirmation Popup -->
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface-dim relative flex flex-col justify-end p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle background hint of the menu behind the modal -->
+    <div aria-hidden="true" class="absolute inset-0 p-gutter-lg opacity-30 pointer-events-none flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+        <span class="font-title text-title-md text-light-on-surface">Kesar Courtyard</span>
+        <span id="waiter-bg-table" class="font-mono text-mono-sm text-light-on-surface">Table 07</span>
+      </div>
+      <div class="h-40 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant"></div>
+      <div class="h-24 rounded-md bg-light-surface-container-lowest border border-light-outline-variant"></div>
+    </div>
+
+    <!-- Request Waiter Confirmation Popup -->
+    <div role="dialog" aria-modal="true" aria-labelledby="popup-title" class="relative z-10 w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-xl my-auto">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">room_service</span>
+          </span>
+          <div>
+            <span id="waiter-popup-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Table 07 · Kesar Courtyard</span>
+            <h1 id="popup-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Request a Waiter?</h1>
+          </div>
+        </div>
+        <a href="/menu/mobile/" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close popup" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </a>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        A member of our dining room team will come to <strong id="waiter-popup-table" class="font-title text-light-on-surface">Table 07</strong> to help you choose dishes, customize spice levels, and place your order.
+      </p>
+
+      <!-- Optional Note for Waiter -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Optional quick note</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" class="note-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant hover:border-light-primary">Menu recommendations</button>
+          <button type="button" class="note-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant hover:border-light-primary">Allergy / Jain query</button>
+          <button type="button" class="note-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant hover:border-light-primary">Ready to order</button>
+        </div>
+        <textarea id="waiter-note" rows="2" placeholder="Any specific question for your waiter..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+      </div>
+
+      <p id="waiter-request-error" hidden role="alert" data-design-text-token="body-sm" class="font-body text-body-sm rounded-sm border border-light-error bg-light-error-container px-gutter-md py-gutter-xs text-light-on-error-container text-center"></p>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <button type="button" id="waiter-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Waiter Request</span>
+        </button>
+        <a href="/menu/mobile/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="admin-login" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-gutter-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Brand Mark -->
+    <header class="max-w-md w-full mx-auto flex items-center justify-center gap-gutter-md pt-gutter-xl">
+      <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-10 w-10 rounded-full object-cover border border-light-outline-variant">
+      <div class="flex flex-col">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Kesar Courtyard</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Restaurant Admin Portal</span>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-gutter-2xl">
+      <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Sign in to manage menu</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Temporary development login (not production security; JWT auth in Phase 6).</p>
+        </div>
+
+        <form id="admin-login-form" action="/admin/" novalidate class="flex flex-col gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Restaurant ID</span>
+            <input id="admin-restaurant" type="text" value="kesar-courtyard" placeholder="kesar-courtyard" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-mono-sm font-mono text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work Email</span>
+            <input id="admin-email" type="email" value="" placeholder="manager@restaurant.in" autocomplete="email" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Min 6 characters</span>
+            </div>
+            <div class="relative flex items-center">
+              <input id="admin-password" type="password" value="" placeholder="Enter password" autocomplete="current-password" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-10 py-gutter-sm text-body-md font-body text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" id="toggle-pw" aria-label="Show password" class="absolute right-gutter-sm p-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <p id="admin-login-error" hidden role="alert" data-design-text-token="body-sm" class="font-body text-body-sm rounded-sm border border-light-error bg-light-error-container px-gutter-md py-gutter-xs text-light-on-error-container"></p>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <div class="border-t border-light-outline-variant pt-gutter-lg flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Separate from guest QR menu</span>
+          <a href="/menu/desktop/" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">View Guest Menu</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kesar Courtyard Hospitality Platform · Bandra West, Mumbai</p>
+    </footer>
+  </div>
+</body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waiter Request Submitted — Kesar Courtyard</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="waiter-request-submitted" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-8 w-8 rounded-full object-cover border border-light-outline-variant">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kesar Courtyard</span>
+      </div>
+      <span id="wr-submitted-table-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+    </header>
+
+    <!-- Not Found Fallback -->
+    <main id="wr-submitted-not-found" hidden class="px-gutter-lg py-gutter-2xl flex flex-col items-center text-center gap-gutter-xl my-auto">
+      <div class="h-16 w-16 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">room_service</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface">Request not found</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-xs mx-auto">
+          We could not find a waiter request matching that ID for this restaurant.
+        </p>
+      </div>
+      <a href="/menu/mobile/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-on-surface hover:bg-light-surface-container-low">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Menu</span>
+      </a>
+    </main>
+
+    <!-- Confirmation Body -->
+    <main id="wr-submitted-content" class="px-gutter-lg py-gutter-2xl flex flex-col items-center text-center gap-gutter-xl my-auto">
+      <div class="h-16 w-16 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="mx-auto inline-flex items-center rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs text-light-on-secondary-container">
+          <span id="wr-submitted-status-badge" data-design-text-token="label-md" class="font-label text-label-md">Request Sent</span>
+        </span>
+        <h1 id="wr-submitted-headline" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Waiter Request Submitted</h1>
+        <p id="wr-submitted-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs mx-auto"></p>
+      </div>
+
+      <!-- Request Summary Card -->
+      <div class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-left flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Request ID</span>
+          <span id="wr-submitted-number" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums"></span>
+        </div>
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Request Type</span>
+          <span id="wr-submitted-type" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface"></span>
+        </div>
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Table Number</span>
+          <span id="wr-submitted-table-value" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">Table 07</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Submitted At</span>
+          <span id="wr-submitted-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+        </div>
+        <div id="wr-submitted-note-row" hidden class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Note for Waiter</span>
+          <p id="wr-submitted-note-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface"></p>
+        </div>
+      </div>
+
+      <!-- Submitted Prepared Cart Snapshot (CART_REVIEW only) -->
+      <div id="wr-submitted-cart-card" hidden class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-left flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepared Cart (Awaiting Confirmation)</h2>
+        <div id="wr-submitted-cart-items" class="flex flex-col divide-y divide-light-outline-variant"></div>
+        <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Subtotal</span>
+            <span id="wr-submitted-cart-subtotal" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated GST (5%)</span>
+            <span id="wr-submitted-cart-gst" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹0</span>
+          </div>
+          <div class="pt-gutter-xs flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Estimated Total</span>
+            <span id="wr-submitted-cart-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col gap-gutter-sm">
+        <a id="wr-submitted-track-link" href="/waiter-request/status/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Track Request Status</span>
+        </a>
+        <a id="wr-submitted-continue-link" href="/menu/mobile/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue Browsing Menu</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="border-t border-light-outline-variant px-gutter-lg py-gutter-lg text-center">
+      <p id="wr-submitted-footer-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Need to add dishes while you wait? You can still prepare your cart.</p>
+    </footer>
+  </div>
+</body></html>

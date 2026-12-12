@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Orders — Kesar Courtyard Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58428',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F0920',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7D2235',
+        'light-on-primary-container': '#FF91A0',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC563',
+        'light-on-secondary-container': '#765100',
+        'light-tertiary': '#00361E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004F2E',
+        'light-on-tertiary-container': '#7DC095',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#23191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E8D6D6',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FDE9EA',
+        'light-surface-container-high': '#F7E4E4',
+        'light-surface-container-highest': '#F1DEDF',
+        'light-on-surface': '#23191A',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#887173',
+        'light-outline-variant': '#DBC0C2',
+        'light-inverse-surface': '#392E2F',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#620C23',
+        'dark-primary-container': '#7D2235',
+        'dark-on-primary-container': '#FF91A0',
+        'dark-secondary': '#F5BD5C',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#8E6200',
+        'dark-on-secondary-container': '#FFE9CB',
+        'dark-tertiary': '#91D5AA',
+        'dark-on-tertiary': '#003920',
+        'dark-tertiary-container': '#004F2E',
+        'dark-on-tertiary-container': '#7DC095',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A1112',
+        'dark-on-background': '#F1DEDF',
+        'dark-surface': '#1A1112',
+        'dark-surface-dim': '#1A1112',
+        'dark-surface-bright': '#423637',
+        'dark-surface-container-lowest': '#150C0D',
+        'dark-surface-container-low': '#23191A',
+        'dark-surface-container': '#271D1E',
+        'dark-surface-container-high': '#322728',
+        'dark-surface-container-highest': '#3D3233',
+        'dark-on-surface': '#F1DEDF',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C2',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#F1DEDF',
+        'dark-inverse-on-surface': '#392E2F',
+        'dark-inverse-primary': '#A03C4E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Admin Left Navigation Rail -->
+    <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="p-gutter-xl border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDl-mnfLNIn_B9nM_Egkoq1QqSdEO_VP_V-njHxgE4izuWr5QzXu5DojeaavV7PGMNKLxRM3PNHkXe_ZzqaN6z7rIQgoPhD0884aY2GCeJFI39t0AbSVcYIOcokNPZkL2slWAxJ6RE8q0wPVR4DKWbyeVSnXo7dnvu-I4LYLlygSxJa76vFEZhtCj-kAq8GxudvWmCuwdYbJi7p2iF_XilGtDpYwzIwRCUKg5ass_xVWbhNTRd5gQJDDA" alt="Kesar Courtyard logo" class="h-9 w-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Kesar Courtyard</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Admin Console</p>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="../admin-live-orders/AdminLiveOrders.html" aria-current="page" class="flex items-center justify-between rounded-sm bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Live Orders</span>
+            </span>
+            <span class="rounded-full bg-light-secondary-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-secondary-container tabular-nums">4</span>
+          </a>
+          <a href="../admin-waiter-requests/AdminWaiterRequests.html" class="flex items-center justify-between rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Waiter Requests</span>
+            </span>
+            <span class="rounded-full bg-light-error-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-error-container tabular-nums">2</span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu Items</span>
+          </a>
+          <a href="../category-management/CategoryManagement.html" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Categories</span>
+          </a>
+          <a href="../qr-management/QrCodeManagement.html" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">QR Code</span>
+          </a>
+          <a href="../restaurant-settings/RestaurantSettings.html" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Aarav Mehta</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">General Manager</p>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="p-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-2xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Live Orders</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Confirmed kitchen orders across Direct (Waiter-Free) and Waiter-Assisted dining</p>
+        </div>
+        <a href="../admin-waiter-requests/AdminWaiterRequests.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">View Waiter Requests (2)</span>
+        </a>
+      </header>
+
+      <main class="p-gutter-2xl max-w-6xl w-full flex flex-col gap-gutter-xl">
+        <!-- Order Type Filter Tabs -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div role="tablist" aria-label="Filter orders by type" class="flex items-center gap-gutter-sm">
+            <button type="button" data-type="all" class="order-filter rounded-full bg-light-primary px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-primary">All Orders (4)</button>
+            <button type="button" data-type="direct" class="order-filter rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Direct Orders (2)</button>
+            <button type="button" data-type="waiter" class="order-filter rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Waiter-Assisted (2)</button>
+          </div>
+        </div>
+
+        <!-- Live Orders Table -->
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Order &amp; Table</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Order Type</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Ordered Dishes</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Time &amp; Waiter</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <!-- Order 1: Waiter-Assisted -->
+              <tr class="order-row" data-type="waiter">
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-418</p>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">Table 07</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-secondary-container">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">room_service</span>
+                    <span>Waiter-Assisted</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1× Paneer Tikka Angara</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1× Old Delhi Murgh Makhani</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1:18 PM</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rohan Sharma</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <select aria-label="Order #ORD-418 status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>Order Received</option>
+                    <option>Accepted</option>
+                    <option selected>Preparing</option>
+                    <option>Ready</option>
+                    <option>Served</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <a href="../admin-order-review/AdminOrderReview.html" class="rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Manage</a>
+                </td>
+              </tr>
+
+              <!-- Order 2: Direct Order -->
+              <tr class="order-row" data-type="direct">
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-417</p>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">Table 03</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-tertiary-container">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">smartphone</span>
+                    <span>Direct Order</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2× Crispy Honey Chili Lotus Stem</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1× Burnt Garlic Hakka Noodles</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1:12 PM</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Self-Service (Unassigned)</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <select aria-label="Order #ORD-417 status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option selected>Order Received</option>
+                    <option>Accepted</option>
+                    <option>Preparing</option>
+                    <option>Ready</option>
+                    <option>Served</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <a href="../admin-order-review/AdminOrderReview.html" class="rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Manage</a>
+                </td>
+              </tr>
+
+              <!-- Order 3: Direct Order -->
+              <tr class="order-row" data-type="direct">
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-416</p>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">Table 11</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-tertiary-container">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">smartphone</span>
+                    <span>Direct Order</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1× 24-Hour Dal Makhani</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2× Kashmiri Saffron Kahwa</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1:04 PM</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Self-Service (Runner: Kabir)</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <select aria-label="Order #ORD-416 status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>Order Received</option>
+                    <option>Accepted</option>
+                    <option>Preparing</option>
+                    <option selected>Ready</option>
+                    <option>Served</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <a href="../admin-order-review/AdminOrderReview.html" class="rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Manage</a>
+                </td>
+              </tr>
+
+              <!-- Order 4: Waiter-Assisted -->
+              <tr class="order-row" data-type="waiter">
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-415</p>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">Table 02</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-secondary-container">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">room_service</span>
+                    <span>Waiter-Assisted</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2× Rasmalai Tres Leches</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">12:55 PM</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Priya Nair</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <select aria-label="Order #ORD-415 status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>Order Received</option>
+                    <option>Accepted</option>
+                    <option>Preparing</option>
+                    <option>Ready</option>
+                    <option selected>Served</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <a href="../admin-order-review/AdminOrderReview.html" class="rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Manage</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.order-filter');
+      const rows = document.querySelectorAll('.order-row');
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.type;
+          filters.forEach(f => {
+            const active = f === btn;
+            f.className = active
+              ? 'order-filter rounded-full bg-light-primary px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-primary'
+              : 'order-filter rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low';
+          });
+          rows.forEach(row => {
+            row.hidden = !(type === 'all' || row.dataset.type === type);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

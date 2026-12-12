@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesar Courtyard — Digital Menu</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="menu-desktop" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Customer Desktop Header (No profile, no login, no cart, no admin controls) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-12 w-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-md">
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kesar Courtyard</h1>
+              <span id="menu-table-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-on-surface tabular-nums">Table 07</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container px-gutter-md py-gutter-xs text-light-on-tertiary-container">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-on-tertiary-container"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Open until 11:30 PM</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pali Hill Road, Bandra West, Mumbai · Contemporary Indian &amp; Indo-Chinese Kitchen</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+            <span class="sr-only">Search menu items</span>
+            <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="desktop-search" type="search" placeholder="Search dishes, ingredients..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <a href="/cart/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span id="desktop-cart-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Cart (0)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Restaurant Editorial Hero -->
+      <section class="max-w-6xl mx-auto px-gutter-xl pt-gutter-2xl pb-gutter-xl">
+        <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest grid grid-cols-12 items-stretch">
+          <div class="col-span-5 p-gutter-2xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Modern Indian · Artisanal Chinese</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">Kesar Courtyard</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Slow-simmered regional Indian classics and wok-tossed Indo-Chinese plates, crafted with seasonal produce and served in our sunlit Bandra courtyard.</p>
+            </div>
+            <div class="flex items-center gap-gutter-xl border-t border-light-outline-variant pt-gutter-lg">
+              <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary">location_on</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Bandra West, Mumbai</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary">schedule</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">12:00 PM – 11:30 PM</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-7 bg-light-surface-container min-h-80">
+            <img src="/images/restaurant/kesar-hero.jpg" alt="Kesar Courtyard dining room" class="h-full w-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Ordering Mode Selection -->
+      <section aria-label="Choose ordering experience" class="max-w-6xl mx-auto px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 id="menu-mode-table" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Choose Your Ordering Experience · Table 07</h3>
+          <a id="desktop-track-request-link" href="/waiter-request/status/" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Track Active Request</a>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+          <button type="button" id="menu-mode-direct" aria-pressed="true" class="border-2 border-light-primary text-left rounded-md bg-light-surface-container-lowest p-gutter-xl flex items-start justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <span id="menu-mode-direct-icon" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Option A: Order Without Waiter</h4>
+                  <span id="menu-mode-direct-badge" data-design-text-token="label-md" class="mode-badge font-label text-label-md rounded-full bg-light-primary px-gutter-sm py-0.5 text-light-on-primary">Active</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Browse the menu, add dishes to your cart, and place your order directly without waiting for a waiter.</p>
+              </div>
+            </div>
+          </button>
+
+          <div id="menu-mode-waiter" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex items-center justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change">
+            <button type="button" id="menu-mode-waiter-btn" aria-pressed="false" class="text-left flex items-start gap-gutter-md flex-1 min-w-0">
+              <span id="menu-mode-waiter-icon" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Option B: Order With Waiter</h4>
+                  <span id="menu-mode-waiter-badge" data-design-text-token="label-md" class="mode-badge font-label text-label-md rounded-full border border-light-outline-variant px-gutter-sm py-0.5 text-light-on-surface-variant">Select</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Get personal assistance from staff, or prepare your cart for a waiter to confirm at your table.</p>
+              </div>
+            </button>
+            <div class="flex flex-col gap-gutter-xs shrink-0">
+              <a href="/waiter-request/" class="inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-light-primary px-gutter-md py-gutter-xs font-label text-label-md text-light-on-primary hover:bg-light-primary-container">Request Waiter</a>
+              <a href="/cart/" class="inline-flex items-center justify-center gap-gutter-xs rounded-sm border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Prepare Cart</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Navigation Bar -->
+      <nav aria-label="Menu categories" class="sticky top-20 z-20 bg-light-surface border-y border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+          <div role="tablist" aria-label="Menu categories" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+            <button type="button" role="tab" aria-selected="true" data-category="all" class="d-cat-tab shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="starters" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Starters</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="main-course" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Course</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="indian" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Indian</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="chinese" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chinese</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="beverages" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Beverages</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="desserts" class="d-cat-tab shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Desserts</span>
+            </button>
+          </div>
+          <span id="d-dish-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">8 dishes</span>
+        </div>
+      </nav>
+
+      <!-- Menu Grid -->
+      <section aria-label="Menu items" class="max-w-6xl mx-auto px-gutter-xl py-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="flex items-baseline justify-between">
+          <h3 id="d-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">All Dishes</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap any dish to view ingredients, allergens &amp; pairing notes</p>
+        </div>
+
+        <div id="d-menu-list" class="grid grid-cols-2 gap-gutter-xl items-stretch"></div>
+
+        <p id="d-empty" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant py-gutter-2xl text-center">No dishes match your search in this category.</p>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex items-center justify-between">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kesar Courtyard · Bandra West, Mumbai</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prices exclusive of applicable GST · Please inform your server of any allergies</p>
+      </div>
+    </footer>
+  </div>
+</body></html>

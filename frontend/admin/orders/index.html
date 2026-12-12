@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Orders — Kesar Courtyard Admin</title>
+  <script type="module" src="/src/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="admin-orders" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Admin Left Navigation Rail -->
+    <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="p-gutter-xl border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <img src="/images/restaurant/kesar-logo.jpg" alt="Kesar Courtyard logo" class="h-9 w-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <p id="admin-brand-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Kesar Courtyard</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Admin Console</p>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="/admin/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="/admin/orders/" aria-current="page" class="flex items-center justify-between rounded-sm bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Live Orders</span>
+            </span>
+            <span id="nav-live-orders-count" class="rounded-full bg-light-secondary-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-secondary-container tabular-nums">0</span>
+          </a>
+          <a href="/admin/waiter-requests/" class="flex items-center justify-between rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Waiter Requests</span>
+            </span>
+            <span id="nav-waiter-requests-count" class="rounded-full bg-light-error-container px-gutter-sm py-0.5 font-mono text-mono-sm text-light-on-error-container tabular-nums">0</span>
+          </a>
+          <a href="/admin/menu/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu Items</span>
+          </a>
+          <a href="/admin/categories/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Categories</span>
+          </a>
+          <a href="/admin/qr/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">QR Code</span>
+          </a>
+          <a href="/admin/settings/" class="flex items-center gap-gutter-md rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p id="admin-user-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Admin</p>
+          <p id="admin-user-role" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Dev Session</p>
+        </div>
+        <a id="admin-logout-btn" href="/admin/login/" aria-label="Sign out" class="p-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-2xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Live Orders</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Confirmed kitchen orders across Direct and Waiter-Assisted dining (browser-local dev store)</p>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="orders-refresh-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Refresh</span>
+          </button>
+          <a href="/admin/waiter-requests/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">room_service</span>
+            <span id="orders-view-waiter-btn" data-design-text-token="label-lg" class="font-label text-label-lg">View Waiter Requests (0)</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-gutter-2xl max-w-6xl w-full flex flex-col gap-gutter-xl">
+        <!-- Order Type Filter Tabs -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div role="tablist" aria-label="Filter orders by type" class="flex items-center gap-gutter-sm">
+            <button type="button" id="filter-all-orders" data-type="all" class="order-filter rounded-full bg-light-primary px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-primary">All Orders (0)</button>
+            <button type="button" id="filter-direct-orders" data-type="direct" class="order-filter rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Direct Orders (0)</button>
+            <button type="button" id="filter-waiter-orders" data-type="waiter" class="order-filter rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Waiter-Assisted (0)</button>
+          </div>
+          <p id="orders-feedback" hidden role="status" class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-md py-gutter-xs"></p>
+        </div>
+
+        <!-- Live Orders Table -->
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Order &amp; Table</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Order Type</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Ordered Dishes</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Time &amp; Waiter</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="live-orders-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body></html>

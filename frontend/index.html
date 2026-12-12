@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesar Courtyard — Digital Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    (function () {
+      var target = window.innerWidth < 768 ? '/menu/mobile/' : '/menu/desktop/';
+      var search = window.location.search || '';
+      window.location.replace(target + search);
+    })();
+  </script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex items-center justify-center p-gutter-lg">
+  <noscript>
+    <main class="max-w-md w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md text-center">
+      <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Kesar Courtyard</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">Choose your menu view to continue:</p>
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="/menu/mobile/" class="rounded-sm bg-light-primary px-gutter-xl py-gutter-md font-label text-label-lg text-light-on-primary">Mobile Menu</a>
+        <a href="/menu/desktop/" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md font-label text-label-lg text-light-on-surface">Desktop Menu</a>
+        <a href="/admin/login/" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xl py-gutter-md font-label text-label-lg text-light-on-surface">Admin Login</a>
+      </div>
+    </main>
+  </noscript>
+</body>
+</html>
